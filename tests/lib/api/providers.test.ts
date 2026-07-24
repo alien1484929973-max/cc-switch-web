@@ -210,32 +210,18 @@ describe("providers API module", () => {
     );
   });
 
-  it("switch triggers web sync when in web mode", async () => {
+  it("switch delegates live config updates to the backend in web mode", async () => {
     adapterMocks.isWeb.mockReturnValue(true);
-    adapterMocks.invoke.mockResolvedValueOnce(true);
     adapterMocks.invoke.mockResolvedValueOnce(true);
 
     const result = await providersApi.switch("p9", "claude");
 
     expect(result).toBe(true);
-    expect(adapterMocks.invoke).toHaveBeenNthCalledWith(1, "switch_provider", {
+    expect(adapterMocks.invoke).toHaveBeenCalledTimes(1);
+    expect(adapterMocks.invoke).toHaveBeenCalledWith("switch_provider", {
       id: "p9",
       app: "claude",
     });
-    expect(adapterMocks.invoke).toHaveBeenNthCalledWith(
-      2,
-      "sync_current_providers_live",
-    );
-  });
-
-  it("switch throws when web sync fails", async () => {
-    adapterMocks.isWeb.mockReturnValue(true);
-    adapterMocks.invoke.mockResolvedValueOnce(true);
-    adapterMocks.invoke.mockRejectedValueOnce(new Error("sync failed"));
-
-    await expect(providersApi.switch("p10", "codex")).rejects.toThrow(
-      "切换成功，但同步配置失败：sync failed",
-    );
   });
 
   it("switch skips web sync when not in web mode", async () => {
