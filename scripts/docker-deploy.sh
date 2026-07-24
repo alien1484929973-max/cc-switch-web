@@ -30,7 +30,7 @@ usage() {
   -h, --help            显示本帮助
 
 示例：
-  ./docker-deploy.sh -p 8080 --data-dir /opt/cc-switch-data -d
+  ./docker-deploy.sh -p 8080 --data-dir /var/lib/cc-switch-web -d
 EOF
 }
 

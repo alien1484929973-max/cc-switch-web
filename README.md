@@ -118,7 +118,7 @@ curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/d
 
 ```bash
 # Custom install directory and port
-INSTALL_DIR=/opt/cc-switch PORT=8080 curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash -s -- --prebuilt
+INSTALL_DIR=/srv/cc-switch-web PORT=8080 curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash -s -- --prebuilt
 
 # Create systemd service for auto-start
 CREATE_SERVICE=1 curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash -s -- --prebuilt
@@ -138,7 +138,7 @@ docker run -p 3000:3000 ghcr.io/laliet/cc-switch-web:latest
 
 ```bash
 # Use the deploy script (custom port/version/data dir/background)
-./scripts/docker-deploy.sh -p 8080 --data-dir /opt/cc-switch-data -d
+./scripts/docker-deploy.sh -p 8080 --data-dir /var/lib/cc-switch-web -d
 
 # Build locally (optional)
 docker build -t cc-switch-web .

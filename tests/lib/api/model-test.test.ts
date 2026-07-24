@@ -62,7 +62,7 @@ describe("stream check API", () => {
   it("loads and saves config", async () => {
     invokeMock.mockResolvedValueOnce(config);
     expect(await getStreamCheckConfig()).toBe(config);
-    expect(invokeMock).toHaveBeenCalledWith("get_stream_check_config");
+    expect(invokeMock).toHaveBeenCalledWith("get_stream_check_config", {});
 
     invokeMock.mockResolvedValueOnce(undefined);
     await saveStreamCheckConfig(config);

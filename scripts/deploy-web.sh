@@ -3,7 +3,7 @@
 # Usage: curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash
 #
 # 快速部署（推荐）- 使用预编译二进制：
-#   INSTALL_DIR=/opt/cc-switch curl -fsSL .../deploy-web.sh | bash -s -- --prebuilt
+#   INSTALL_DIR=/srv/cc-switch-web curl -fsSL .../deploy-web.sh | bash -s -- --prebuilt
 #
 # 从源码编译：
 #   curl -fsSL .../deploy-web.sh | bash

@@ -114,7 +114,7 @@ curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/d
 
 ```bash
 # 自定义安装目录和端口
-INSTALL_DIR=/opt/cc-switch PORT=8080 curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash -s -- --prebuilt
+INSTALL_DIR=/srv/cc-switch-web PORT=8080 curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash -s -- --prebuilt
 
 # 创建 systemd 服务（开机自启）
 CREATE_SERVICE=1 curl -fsSL https://raw.githubusercontent.com/Laliet/cc-switch-web/main/scripts/deploy-web.sh | bash -s -- --prebuilt
@@ -134,7 +134,7 @@ docker run -p 3000:3000 ghcr.io/laliet/cc-switch-web:latest
 
 ```bash
 # 使用部署脚本（自定义端口/版本/数据目录、可后台运行）
-./scripts/docker-deploy.sh -p 8080 --data-dir /opt/cc-switch-data -d
+./scripts/docker-deploy.sh -p 8080 --data-dir /var/lib/cc-switch-web -d
 
 # 本地构建镜像（可选）
 docker build -t cc-switch-web .

@@ -2,7 +2,7 @@ fn main() {
     let manifest_dir = std::path::PathBuf::from(
         std::env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR is set by Cargo"),
     );
-    let dist_web = manifest_dir.join("..").join("dist-web");
+    let dist_web = manifest_dir.join("..").join("dist").join("web");
     let fallback_web = manifest_dir.join("web-assets-placeholder");
     let web_assets_dir = if dist_web.exists() {
         &dist_web

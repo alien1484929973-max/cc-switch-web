@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-web/
 release/
 target/
 src-tauri/target/

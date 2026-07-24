@@ -63,7 +63,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: "/",
   build: {
-    outDir: "../dist-web",
+    outDir: "../dist/web",
     emptyOutDir: true,
     rollupOptions: {
       output: {

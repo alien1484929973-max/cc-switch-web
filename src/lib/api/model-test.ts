@@ -1,4 +1,6 @@
-import { invoke } from "@tauri-apps/api/core";
+// Always go through the shared adapter. In the desktop build it forwards to
+// Tauri; in the Web build it translates the command to the HTTP API.
+import { invoke } from "./adapter";
 import type { AppId } from "./types";
 
 // ===== 流式健康检查类型 =====
