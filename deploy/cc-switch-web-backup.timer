@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily CC Switch SQLite backup
+
+[Timer]
+OnCalendar=*-*-* 04:15:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=cc-switch-web-backup.service
+
+[Install]
+WantedBy=timers.target

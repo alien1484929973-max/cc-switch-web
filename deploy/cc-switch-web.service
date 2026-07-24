@@ -1,26 +1,24 @@
 [Unit]
-Description=CC Switch Web management console with PostgreSQL persistence
+Description=CC Switch Web management console
 Documentation=https://github.com/alien1484929973-max/cc-switch-web
-After=network-online.target postgresql-18.service
-Wants=network-online.target postgresql-18.service
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
 User=root
 Group=root
-WorkingDirectory=/srv/cc-switch-web
-ExecStart=/usr/bin/node /srv/cc-switch-web/dist/postgres-supervisor.mjs
+WorkingDirectory=/srv/cc-switch-web/dist
+ExecStart=/srv/cc-switch-web/dist/cc-switch-server
 Restart=on-failure
 RestartSec=5s
 KillSignal=SIGINT
-TimeoutStopSec=45s
+TimeoutStopSec=30s
 
 Environment=HOME=/root
 Environment=USER=root
 Environment=CC_SWITCH_ACCOUNT_HOME=/root
-Environment=CC_SWITCH_DATABASE_PATH=/run/cc-switch-web/cc-switch.db
-Environment=CC_SWITCH_POSTGRES_URL_FILE=/etc/cc-switch-web/database-url
-Environment=CC_SWITCH_SERVER_BINARY=/srv/cc-switch-web/dist/cc-switch-server
+Environment=CC_SWITCH_DATABASE_PATH=/var/lib/cc-switch-web/cc-switch.db
 Environment=HOST=127.0.0.1
 Environment=PORT=3180
 Environment=CORS_ALLOW_ORIGINS=https://ccs.kjxs.site
@@ -34,8 +32,8 @@ Environment=WEB_RATE_LIMIT_WINDOW_SECS=60
 Environment=USAGE_SCRIPT_EGRESS_POLICY=strict
 Environment=RUST_LOG=info
 
-RuntimeDirectory=cc-switch-web
-RuntimeDirectoryMode=0700
+StateDirectory=cc-switch-web
+StateDirectoryMode=0700
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
@@ -44,7 +42,7 @@ ProtectSystem=strict
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectControlGroups=true
-ReadWritePaths=/run/cc-switch-web /root/.cc-switch /root/.codex
+ReadWritePaths=/var/lib/cc-switch-web /root/.cc-switch /root/.codex
 InaccessiblePaths=-/root/.ssh -/root/.gnupg -/root/.docker
 CapabilityBoundingSet=
 AmbientCapabilities=
