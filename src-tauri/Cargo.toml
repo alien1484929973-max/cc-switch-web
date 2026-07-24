@@ -113,8 +113,8 @@ objc2-app-kit = { version = "0.2", features = ["NSColor"], optional = true }
 
 # Optimize release binary size to help reduce AppImage footprint
 [profile.release]
-codegen-units = 1
-lto = "thin"
+codegen-units = 16
+lto = false
 opt-level = "s"
 panic = "abort"
 strip = "debuginfo"
