@@ -101,6 +101,13 @@ impl Database {
 }
 
 pub fn database_path() -> Result<PathBuf, AppError> {
+    if let Ok(path) = std::env::var("CC_SWITCH_DATABASE_PATH") {
+        let path = path.trim();
+        if !path.is_empty() {
+            return Ok(PathBuf::from(path));
+        }
+    }
+
     Ok(get_app_config_dir()?.join("cc-switch.db"))
 }
 
