@@ -486,7 +486,9 @@ const resolveStoredWebCredentialsPayload = (
 ): StoredWebCredentialsPayload | undefined => {
   if (typeof window === "undefined") return undefined;
   try {
-    const value = window.sessionStorage?.getItem(WEB_AUTH_STORAGE_KEY);
+    const value =
+      window.localStorage?.getItem(WEB_AUTH_STORAGE_KEY) ??
+      window.sessionStorage?.getItem(WEB_AUTH_STORAGE_KEY);
     if (!value) return undefined;
     const parsed = parseStoredWebCredentialsValue(value);
     if (!parsed) return undefined;
@@ -584,6 +586,8 @@ export function setWebCredentials(
   username: string,
   password: string,
   apiBase?: string | null,
+  remember = typeof window !== "undefined" &&
+    Boolean(window.localStorage?.getItem(WEB_AUTH_STORAGE_KEY)),
 ) {
   if (typeof window === "undefined") return;
   const trimmedUsername = username.trim();
@@ -601,7 +605,13 @@ export function setWebCredentials(
     username: trimmedUsername,
   });
   try {
-    window.sessionStorage?.setItem(WEB_AUTH_STORAGE_KEY, payload);
+    if (remember) {
+      window.localStorage?.setItem(WEB_AUTH_STORAGE_KEY, payload);
+      window.sessionStorage?.removeItem(WEB_AUTH_STORAGE_KEY);
+    } else {
+      window.sessionStorage?.setItem(WEB_AUTH_STORAGE_KEY, payload);
+      window.localStorage?.removeItem(WEB_AUTH_STORAGE_KEY);
+    }
   } catch {
     // ignore
   }
@@ -636,6 +646,7 @@ export function clearWebCredentials() {
   try {
     window.sessionStorage?.removeItem(WEB_AUTH_STORAGE_KEY);
     window.sessionStorage?.removeItem(WEB_CSRF_STORAGE_KEY);
+    window.localStorage?.removeItem(WEB_AUTH_STORAGE_KEY);
   } catch {
     // ignore
   }

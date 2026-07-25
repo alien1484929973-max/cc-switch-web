@@ -260,6 +260,19 @@ describe("adapter helpers", () => {
     expect(window.sessionStorage.getItem(WEB_CSRF_STORAGE_KEY)).toBeNull();
   });
 
+  it("keeps remembered credentials in local storage across browser sessions", async () => {
+    const { setWebCredentials, clearWebCredentials, WEB_AUTH_STORAGE_KEY } =
+      await importAdapter();
+
+    setWebCredentials("alice", "secret", "/api", true);
+
+    expect(window.localStorage.getItem(WEB_AUTH_STORAGE_KEY)).not.toBeNull();
+    expect(window.sessionStorage.getItem(WEB_AUTH_STORAGE_KEY)).toBeNull();
+
+    clearWebCredentials();
+    expect(window.localStorage.getItem(WEB_AUTH_STORAGE_KEY)).toBeNull();
+  });
+
   it("getStoredWebUsername returns stored username when available", async () => {
     const { setWebCredentials, getStoredWebUsername } = await importAdapter();
 

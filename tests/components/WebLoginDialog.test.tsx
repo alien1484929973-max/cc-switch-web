@@ -13,7 +13,12 @@ type AdapterMocks = {
   clearWebCredentials: ReturnType<typeof vi.fn>;
   setWebCredentials: ReturnType<
     typeof vi.fn<
-      (username: string, password: string, apiBase?: string | null) => void
+      (
+        username: string,
+        password: string,
+        apiBase?: string | null,
+        remember?: boolean,
+      ) => void
     >
   >;
   setWebApiBaseOverride: ReturnType<typeof vi.fn<(value: string) => void>>;
@@ -38,7 +43,12 @@ const adapterMocks = vi.hoisted(() => ({
   clearWebCredentials: vi.fn(),
   setWebCredentials:
     vi.fn<
-      (username: string, password: string, apiBase?: string | null) => void
+      (
+        username: string,
+        password: string,
+        apiBase?: string | null,
+        remember?: boolean,
+      ) => void
     >(),
   setWebApiBaseOverride: vi.fn<(value: string) => void>(),
   base64EncodeUtf8: vi.fn(() => "encoded-value"),
@@ -126,11 +136,35 @@ describe("WebLoginDialog", () => {
   it("renders the login form when open", () => {
     render(<WebLoginDialog open onLoginSuccess={vi.fn()} />);
 
-    expect(screen.getByRole("heading", { name: "登录" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "欢迎回来" }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText("API 地址 (可选)")).toBeInTheDocument();
     expect(screen.getByLabelText("用户名")).toBeInTheDocument();
     expect(screen.getByLabelText("密码")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "登录" })).toBeInTheDocument();
+    expect(screen.getByLabelText(/保持登录/)).toBeChecked();
+  });
+
+  it("stores credentials persistently when 保持登录 is enabled", async () => {
+    const user = userEvent.setup();
+    fetchMock
+      .mockResolvedValueOnce({ ok: true, status: 200 })
+      .mockResolvedValueOnce({ ok: false, status: 500 });
+
+    render(<WebLoginDialog open onLoginSuccess={vi.fn()} />);
+
+    await user.type(screen.getByLabelText("密码"), "secret");
+    await user.click(screen.getByRole("button", { name: "登录" }));
+
+    await waitFor(() =>
+      expect(adapterMocks.setWebCredentials).toHaveBeenCalledWith(
+        "admin",
+        "secret",
+        "/custom-api",
+        true,
+      ),
+    );
   });
 
   it("clears stored API base when clicking 清除", async () => {
