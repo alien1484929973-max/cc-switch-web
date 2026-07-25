@@ -5,7 +5,10 @@ use std::sync::Arc;
 
 use axum::{
     body::{to_bytes, Body},
-    http::{header::AUTHORIZATION, header::CONTENT_TYPE, HeaderValue, Method, Request, StatusCode},
+    http::{
+        header::AUTHORIZATION, header::CONTENT_TYPE, header::WWW_AUTHENTICATE, HeaderValue,
+        Method, Request, StatusCode,
+    },
 };
 use base64::Engine;
 use cc_switch_lib::{web_api, AppState, MultiAppConfig};
@@ -203,6 +206,31 @@ async fn test_basic_auth_missing() {
 
     let res = dispatch(app, req).await;
     assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
+    assert!(res.headers().get(WWW_AUTHENTICATE).is_none());
+}
+
+#[tokio::test]
+#[serial]
+async fn login_page_is_available_without_basic_auth() {
+    let _guard = test_mutex().lock().expect("acquire test mutex");
+    reset_test_fs();
+    let _home = ensure_test_home();
+    let app = make_app("password", "csrf-token");
+
+    let req = Request::builder()
+        .method(Method::GET)
+        .uri("/")
+        .body(Body::empty())
+        .unwrap();
+
+    let res = dispatch(app, req).await;
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(
+        res.headers()
+            .get(CONTENT_TYPE)
+            .and_then(|value| value.to_str().ok()),
+        Some("text/html")
+    );
 }
 
 #[tokio::test]

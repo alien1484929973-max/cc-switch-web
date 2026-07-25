@@ -11,7 +11,7 @@ use axum::{
     extract::{DefaultBodyLimit, Extension, Path},
     http::{
         header::{
-            self, ACCEPT, AUTHORIZATION, CONTENT_TYPE, STRICT_TRANSPORT_SECURITY, WWW_AUTHENTICATE,
+            self, ACCEPT, AUTHORIZATION, CONTENT_TYPE, STRICT_TRANSPORT_SECURITY,
         },
         HeaderMap, HeaderValue, Method, Request, StatusCode,
     },
@@ -565,8 +565,7 @@ pub fn create_router_with_auth_state(state: SharedState, auth_state: SharedWebAu
                 let api_base = api_prefix_arc.clone();
                 move |path, headers| serve_static(path, headers, tokens.clone(), api_base.clone())
             }),
-        )
-        .layer(ValidateRequestHeaderLayer::custom(auth_validator));
+        );
 
     let mut root = Router::new()
         .nest(api_prefix.as_str(), router)
@@ -645,10 +644,6 @@ impl AuthValidator {
         });
         Response::builder()
             .status(StatusCode::UNAUTHORIZED)
-            .header(
-                WWW_AUTHENTICATE,
-                HeaderValue::from_static(r#"Basic realm="cc-switch", charset="UTF-8""#),
-            )
             .header(header::CONTENT_TYPE, "application/json")
             .body(Body::from(body.to_string()))
             .unwrap_or_else(|_| Response::new(Body::empty()))
